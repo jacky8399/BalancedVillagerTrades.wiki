@@ -44,7 +44,7 @@
       desc: Remove mending book trades completely!!!1
       when:
         villager: profession = LIBRARIAN
-        ingredient-1:
+        result:
           matches:
             - type = enchanted_book
             - enchantments contains mending
