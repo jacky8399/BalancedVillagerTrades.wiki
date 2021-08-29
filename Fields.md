@@ -46,12 +46,14 @@ To match diamond helmets with 2 or more enchantments:
 ```yaml
     when:
       result:
+        type: minecraft:diamond_helmet
         enchantments:
           size: '>= 2'
 ```
 Or:
 ```yaml
     when:
+      result.type: minecraft:diamond_helmet
       result.enchantments.size: '>= 2'
 ```
 To give all diamond items curse of vanishing and a custom name:
@@ -73,6 +75,25 @@ To give all diamond items curse of vanishing and a custom name:
 `level` (integer) - level of the villager (between 1 - 5)
 
 `experience` (integer) - experience of the villager
+
+`recipe-count` (integer) - number of recipes the villager has
+
+`world` (world) - the world the villager is in
+
+#### World properties
+(Note: all world properties are currently read-only)
+
+`name` (string) - name of the world
+
+`environment` (string) - environment of the world (`NORMAL`/`NETHER`/`THE_END`/`CUSTOM`)
+
+`time` (integer) - current time of the world
+
+`full-time` (integer) - total time of the world
+
+`is-day-time` (boolean) - whether it is currently daytime
+
+`weather` (string) - weather (`clear`/`rain`/`thunder`)
 
 #### Examples
 To match a librarian:
@@ -102,7 +123,7 @@ Of course you can simply use assign an integer.
 For example, to decimate your economy:
 ```yaml
     when: # paper trade
-      ingredient-0.type: PAPER
+      ingredient-0.type: minecraft:paper
     do:
       ingredient-0.amount: 1
 ```
