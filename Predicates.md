@@ -1,3 +1,5 @@
+# Not updated for v2.0-beta5 yet!
+
 Predicates are preconditions that determine whether the action of a recipe will be applied. Currently, predicates can be based on villager information, items of individual trades or basic Boolean logic.
 
 Predicates are usually in a `when:` block.
