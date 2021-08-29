@@ -83,3 +83,30 @@
               protection: 4
               thorns: 3
             unbreakable: true
+
+## Per-world trades (since 2.0-beta5)
+
+    glowstone-only-in-nether-1:
+      desc: Disable glowstone trade outside the nether
+      when:
+        villager.profession: cleric
+        not:
+          villager.world.environment: NETHER
+        result.type: minecraft:glowstone
+      do:
+        set:
+          ingredient-0:
+            type: BARRIER
+            name: '§4This trade is only available in the nether!'
+    glowstone-only-in-nether-2:
+      desc: Reenable glowstone trade in the nether
+      when:
+        villager.profession: cleric
+        villager.world.environment: NETHER
+        result.type: minecraft:glowstone
+        ingredient-0.type: minecraft:barrier
+      do:
+        set:
+          ingredient-0:
+            type: emerald
+            name: null # Remove name
