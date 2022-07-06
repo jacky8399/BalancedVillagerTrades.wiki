@@ -1,5 +1,17 @@
 TODO
 
+## Lua script
+You can use Lua to further customize the outcome. All fields are available inside `trade`.
+
+The following modules are available:
+
+    base
+    bit32
+    math
+    package
+    string
+    table
+
 ## Examples
 To remove a trade (permanently):
 
@@ -24,3 +36,9 @@ Or, more concisely:
     do:
       set:
         result.amount: '<= 1'
+
+To run a Lua script:
+
+    do:
+      lua: |-
+        trade.result.name = trade.result.type .. " x" .. trade.result.amount
