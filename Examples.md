@@ -115,3 +115,39 @@
             type: emerald
             name: null # Remove name
 ```
+
+## Make librarians optionally charge emerald blocks instead of capping the price at 64 emeralds (since 2.0-beta6)
+```yaml
+    overpriced-enchanted-books:
+      desc: Reroll level 5 enchantments and use emerald blocks if new price > 64 emeralds
+      when:
+        villager.profession: librarian
+        result:
+            type: "minecraft:enchanted_book"
+            enchantments.size: "= 1"
+      do:
+        lua: |-
+            result_item = trade.result
+            if result_item.name ~= nil and result_item.name:find("Overpriced Enchanted Book") then
+                return
+            end
+            
+            k = next(result_item.enchantments)
+            v = result_item.enchantments[k]
+            min, max = enchantments.get_cost(v, enchantments.is_treasure(k))
+            if max <= 64 then
+                return
+            end
+            -- modify item name to avoid rerolling
+            result_item.name = "§eOverpriced Enchanted Book"
+            result = math.random(min, max)
+            cost = trade.ingredient_0
+            if result > 64 then
+                cost.type = "emerald_block"
+                cost.amount = math.ceil(result / 9)
+            else
+                cost.type = "emerald"
+                cost.amount = result
+            end
+
+```
