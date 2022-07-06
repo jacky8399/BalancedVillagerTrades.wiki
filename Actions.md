@@ -12,6 +12,13 @@ The following modules are available:
     string
     table
 
+Additionally, the following utility methods are available:
+```lua
+    -- Returns the min and max price in emeralds for the given enchantment level
+    enchantments.get_cost(level, is_treasure)
+    -- Checks whether the given enchantment (key) is a treasure enchantment
+    enchantments.is_treasure(enchantment)
+```
 ## Examples
 To remove a trade (permanently):
 
