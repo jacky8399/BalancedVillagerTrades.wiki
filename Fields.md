@@ -34,7 +34,7 @@ Fields may also contain properties themselves.
 
 `damage` (integer) - damage of the item
 
-`enchantments` (map) - enchantments (stored enchantments for enchanted books)
+`enchantments` (enchantments) - enchantments (stored enchantments for enchanted books)
 
 #### Enchantments properties
 `size` (**read-only** integer) - number of enchantments present
@@ -109,7 +109,7 @@ To match an weaponsmith or toolsmith with concise syntax:
 ```
 ### Operating on different types of fields
 #### Integers
-In predicates, you can use `< / <= / > / >= / = / == / <> integer` or `between a and b` or `in a..b` (accepts 3 dots). These obviously compare values using the operator supplied.
+In predicates, you can use `< / <= / > / >= / == / != integer` or `between a and b` or `in a..b` (accepts 3 dots) to test a field against a condition. Due to YAML constraints, you may need to add quotes around the predicate.
 
 For example, to target really expensive trades:
 ```yaml
@@ -117,8 +117,8 @@ For example, to target really expensive trades:
       ingredient-0.amount: between 32 and 64 # Or just '>= 32'
 ```
 You can also use these operators when assigning values. They will simply try to clamp the value into the range.
-In addition, you can also use `+= / -= / *= / /= / %= integer` to perform simple arithmetic. (division and modulo operations are rounded down just like  in Java)
-Of course you can simply use assign an integer.
+Simple arithmetic operations `+= / -= / *= / /= / %= integer` are also supported.
+Of course you can always assign a constant integer.
 
 For example, to decimate your economy:
 ```yaml
@@ -129,13 +129,14 @@ For example, to decimate your economy:
 ```
 To fix your economy:
 ```yaml
-    when: # paper trade
+    when: # cheap paper trade
+      ingredient-0.type: minecraft:paper
       ingredient-0.amount: '< 8'
     do:
-      ingredient-0.amount: 64
+      ingredient-0.amount: '> 48' # Ensures that the price is at least 48 emeralds
 ```
 #### Strings
-In predicates, you can check whether a string is equal or contains another string, or whether the string matches a regular expression.
+In predicates, you can check whether a string equals or contains another string, or match the string against a regular expression.
 
 For example, to match books, bookshelves, book and quills, written books and enchanted books:
 ```yaml
@@ -149,13 +150,13 @@ To match paper:
       # or
       ingredient-0.type: '= minecraft:paper'
 ```
-Note that string comparisons (apart from regular expression matching) is case insensitive by default. To require case sensitivity, quote the operand.
+Note that string comparisons (apart from regular expression matching) are case insensitive by default. To enforce case sensitivity, add quotes around the string.
 To match item with weird name:
 ```yaml
     when:
       ingredient-0.name: contains "WeIrD cApItAlIzAtIoN"
 ```
-You can currently only assign a predefined value to a string field.
+You can only assign a predefined value to a string field.
 To give item with weird name:
 ```yaml
     set:
@@ -164,7 +165,7 @@ To give item with weird name:
 #### Booleans
 It's just true or false.
 
-#### Maps
+#### Enchantments
 In predicates, you can check whether a predefined key exists.
 For example, to match item with mending:
 ```yaml
