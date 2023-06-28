@@ -21,6 +21,10 @@ Fields may also contain properties themselves.
 
 `villager` (Villager) - the villager
 
+`index` (integer) - the 0-based index of the trade
+
+`is-new` (boolean) - whether the trade is *new*. A trade can only be new when initially acquired by the villager. This may be useful for making sure that Lua scripts only run once.
+
 ###  ItemStack properties
 `amount` (integer) - amount of items in this ItemStack
 
@@ -35,6 +39,12 @@ Fields may also contain properties themselves.
 `damage` (integer) - damage of the item
 
 `enchantments` (enchantments) - enchantments (stored enchantments for enchanted books)
+
+**Since v2.0-beta8**
+
+`safe_enchantments` (enchantments) - enchantments (stored enchantments for enchanted books). Modifications will respect enchantment restrictions.
+
+`unsafe_enchantments` (enchantments) - enchantments (stored enchantments for enchanted books). Modifications will ignore all enchantment restrictions.
 
 #### Enchantments properties
 `size` (**read-only** integer) - number of enchantments present
