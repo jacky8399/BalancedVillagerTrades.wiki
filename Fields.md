@@ -23,7 +23,11 @@ Fields may also contain properties themselves.
 
 `index` (integer) - the 0-based index of the trade
 
-`is-new` (boolean) - whether the trade is *new*. A trade can only be new when initially acquired by the villager. This may be useful for making sure that Lua scripts only run once.
+`is-new` (boolean) - whether the trade is *new*. A trade can only be new when initially acquired by the villager. This may be useful for making sure that recipes and Lua scripts only run once.
+
+**Since beta8**
+
+`world` (World) - the world the villager is in.
 
 ###  ItemStack properties
 `amount` (integer) - amount of items in this ItemStack
@@ -135,7 +139,8 @@ For example, to decimate your economy:
     when: # paper trade
       ingredient-0.type: minecraft:paper
     do:
-      ingredient-0.amount: 1
+      set:
+        ingredient-0.amount: 1
 ```
 To fix your economy:
 ```yaml
@@ -143,7 +148,8 @@ To fix your economy:
       ingredient-0.type: minecraft:paper
       ingredient-0.amount: '< 8'
     do:
-      ingredient-0.amount: '> 48' # Ensures that the price is at least 48 emeralds
+      set:
+        ingredient-0.amount: '> 48' # Ensures that the price is at least 48 emeralds
 ```
 #### Strings
 In predicates, you can check whether a string equals or contains another string, or match the string against a regular expression.
@@ -175,6 +181,28 @@ To give item with weird name:
 #### Booleans
 It's just true or false.
 
+#### ItemStacks
+You can pass an item to set the field to that item, or test whether the field matches the item, ignoring the amount.
+The item passed must be in `/give` syntax.
+```yaml
+    when:
+      result: diamond_pickaxe{display:{Name:'{"text":"test"}'}
+    do:
+      set:
+        result: diamond_pickaxe{display:{Name:'{"text":"test2"}'}
+```
+
+To also test for/set the amount:
+```yaml
+    when:
+      result: diamond_pickaxe{display:{Name:'{"text":"test"}'}
+      result.amount: 1
+    do:
+      set:
+        result: diamond_pickaxe{display:{Name:'{"text":"test2"}'}
+        result.amount: 2
+```
+
 #### Enchantments
 In predicates, you can check whether a predefined key exists.
 For example, to match item with mending:
@@ -182,4 +210,19 @@ For example, to match item with mending:
     when:
       result.enchantments: contains mending
 ```
+
+You can also check if all/some/none of the enchantments are treasure/curse enchantments.
+```yaml
+    when:
+      ingredient-0.enchantments: none are treasure
+      ingredient-1.enchantments: all aren't treasures
+      result.enchantments: some are curses
+```
+
+Or test whether preexisting enchantments will conflict with another enchantment.
+```yaml
+    when:
+      result.enchantments: conflicts with minecraft:mending
+```
+
 You cannot assign to maps.
