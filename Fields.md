@@ -29,6 +29,10 @@ Fields may also contain properties themselves.
 
 `world` (World) - the world the villager is in.
 
+**Since beta11**
+
+`merchant-type` (string) - the entity type of the villager (`villager`/`wandering_trader`)
+
 ###  ItemStack properties
 `amount` (integer) - amount of items in this ItemStack
 
@@ -78,6 +82,14 @@ To give all diamond items curse of vanishing and a custom name:
       result:
         name: "§4CURSED DIAMOND ITEM"
         enchantments.vanishing_curse: 1
+```
+To quintuple all wandering trader trades:
+```yaml
+    when:
+        merchant-type: wandering_trader
+    do:
+        set:
+            result.amount: "*= 5"
 ```
 ### Villager properties
 (Note: all villager properties are currently read-only)
